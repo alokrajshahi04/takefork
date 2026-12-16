@@ -1,0 +1,71 @@
+{
+  "attempts": [
+    {
+      "anchor_ms": 8000,
+      "end_ms": 14000,
+      "id": "a",
+      "outcome": "error",
+      "outcome_ms": 10000,
+      "start_ms": 0
+    },
+    {
+      "anchor_ms": 26000,
+      "end_ms": 32000,
+      "id": "b",
+      "outcome": "success",
+      "outcome_ms": 28000,
+      "start_ms": 18000
+    }
+  ],
+  "duration_ms": 36000,
+  "edit_count": 0,
+  "origin": "sample_hand_labeled",
+  "outputs": [
+    {
+      "codec": "h264",
+      "duration_ms": 14000,
+      "file": "demo.mp4",
+      "has_audio": false,
+      "height": 540,
+      "range_ms": [
+        18000,
+        32000
+      ],
+      "sha256": "33515256ecf8b2d0e55d7cf32f22d93a2ec7334d23ada911c1f0427b90387791",
+      "size_bytes": 63818,
+      "source": "b",
+      "width": 960
+    },
+    {
+      "codec": "h264",
+      "duration_ms": 10000,
+      "file": "evidence/attempt-a.mp4",
+      "has_audio": false,
+      "height": 540,
+      "range_ms": [
+        3000,
+        13000
+      ],
+      "sha256": "f1764b3e53f532ed9c41b9a5e4a79f4fc849a2bc1a2e81948b1004d13892f4b2",
+      "size_bytes": 45257,
+      "source": "a",
+      "width": 960
+    }
+  ],
+  "pair": {
+    "left": "a",
+    "offset_ms": 2000,
+    "right": "b"
+  },
+  "render": {
+    "audio": false,
+    "codec": "h264",
+    "crf": 19,
+    "pixel_format": "yuv420p"
+  },
+  "revision": 0,
+  "schema_version": 1,
+  "source_sha256": "36048b87c69b818c78972ec5cb2d77a5910d160b65661eb0b73f2c5a35ee25ea",
+  "source_start_pts": 0,
+  "source_time_base": "1/10240"
+}

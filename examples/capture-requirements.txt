@@ -1,0 +1,3 @@
+# Optional developer tools, not needed to use TakeFork or replay the sample.
+playwright==1.62.0
+pillow==13.0.0

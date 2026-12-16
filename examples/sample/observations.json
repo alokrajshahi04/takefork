@@ -1,0 +1,2018 @@
+[
+  {
+    "timestamp_ms": 0,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "3300f518f35fe8125a770d5572231a69f47b0500fb9573af24dc1735e30cb80d"
+  },
+  {
+    "timestamp_ms": 250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "be641ac3954b3972d5691f669788953a81c5af0c1ed15840d399eba7c52748da"
+  },
+  {
+    "timestamp_ms": 500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "7fdc1f69ec32dfa03a6a8fb8b3818fab69b704eb9b7928ea086bcc76074af0ba"
+  },
+  {
+    "timestamp_ms": 750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "8bd9b964c517330e70a415c25df190ffc15eecf48de911cb7811f1cdcc2d1d1c"
+  },
+  {
+    "timestamp_ms": 1000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "403032c2c3c8e280",
+    "frame_hash": "06fd7e28b0b926a0dbf47dd5aa745c83bf9e0f9119cae94f02d4d7225e409d16"
+  },
+  {
+    "timestamp_ms": 1250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "403032c2c3c8e280",
+    "frame_hash": "92c0f097dca4c293dab85ebd5de96ce4d303789e79eb760439e13f35069e582c"
+  },
+  {
+    "timestamp_ms": 1500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "403032c2c3c8e280",
+    "frame_hash": "08c00d4013b314529148c53c0abcd047c53c1f2685b4b76f8d587a8c3f4e8ed6"
+  },
+  {
+    "timestamp_ms": 1750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "403032c2c3c8e280",
+    "frame_hash": "c5e4b4b76a44eaa6c8b301966505ad0de2ed0dd4eb8ea4a4082321d5af14cd80"
+  },
+  {
+    "timestamp_ms": 2000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "9dbe3963d652d32e255c822ec8ee9eb8c0c3824e6a5c49524c737974c01fdb31"
+  },
+  {
+    "timestamp_ms": 2250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "a35138c18b28f1c618a46f5db6db4c2d426603222603ad26eef325de7712d3ee"
+  },
+  {
+    "timestamp_ms": 2500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413230c2c3c8e280",
+    "frame_hash": "774d41f91a1db693cc2d508267c2de435a99e0130c69895ca78e51c04bcaa220"
+  },
+  {
+    "timestamp_ms": 2750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413230c2c3c8e280",
+    "frame_hash": "46597eadcd0c8a4b9b98a06f49bc8f0e6a4d7585961414ae1be7d4e43fab24f8"
+  },
+  {
+    "timestamp_ms": 3000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "bd975cd4f383251c1e537bf1714cabdf94e96eada48ef35882056a1efafcafbd"
+  },
+  {
+    "timestamp_ms": 3250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "3859ac94ceb736eeeba7a2a38bec09c1f784d031e83e410a7ec2ccf780ef07dd"
+  },
+  {
+    "timestamp_ms": 3500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "498199311f02f66e40e72cf9b767f5b167c9667f30b80bb504043e9d1f3bce37"
+  },
+  {
+    "timestamp_ms": 3750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "4c301bc471d5bbf7d5cc6ce43fdd656c4779fbeb31334eb59abc87e99a0e5f4d"
+  },
+  {
+    "timestamp_ms": 4000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "5d8054018fa548b0aebc4de95962440ff1af61ed5d317503be54f5b71c7c3874"
+  },
+  {
+    "timestamp_ms": 4250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "59cdd937f2861899740b469ecb904ded98755117b8b44b84db0f79b1536e0291"
+  },
+  {
+    "timestamp_ms": 4500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "7e7008cbcce92250fd703337d6e5b5f759084b77734beb40a22d8f1311a6a4d1"
+  },
+  {
+    "timestamp_ms": 4750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "c4fa3904cc887eacf8c703808c31985506b04b936ff998d29fcfd44770ac5f1f"
+  },
+  {
+    "timestamp_ms": 5000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "42c6b6a3f32f34490504dc0957c5f32df80d8271c569295c487dd31535e63067"
+  },
+  {
+    "timestamp_ms": 5250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "355136f5754fd24033e904ba85471fd923b6d9a74fc860bbc2849e978a1b4a42"
+  },
+  {
+    "timestamp_ms": 5500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413632c2c3c8e280",
+    "frame_hash": "42401c9afad5a3e25a3139b5f1bbeb1f032b9a4e3cb798eef6c557dfb389abc8"
+  },
+  {
+    "timestamp_ms": 5750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413632c2c3c8e280",
+    "frame_hash": "7a16b547c900ed566a23a5330818551e8128ff46d23c0201c6d4cde97d2d5cf6"
+  },
+  {
+    "timestamp_ms": 6000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413a32c2c3c8e280",
+    "frame_hash": "6908c7fbb51cdf38be10a1c51d470d5b62474a42a47294789153d14445d2bc10"
+  },
+  {
+    "timestamp_ms": 6250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413a32c2c3c8e280",
+    "frame_hash": "42bf5cb262c6fca47022246d3515140a0ad41b056ef2a7f309c46881417d5591"
+  },
+  {
+    "timestamp_ms": 6500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "e03bc86dd7616ba30930bb0900dfd8fe2f3791eb004302704b73156b7913955a"
+  },
+  {
+    "timestamp_ms": 6750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "5adfea7a5ba1f14fc7fcd6cb4477c17753e71949ca39713dd7a2f0a7323a1d81"
+  },
+  {
+    "timestamp_ms": 7000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "bb592be4c9a52f51d0b7b16245b8d6193098b94de5e6b7f2e96ccc84dd0dd669"
+  },
+  {
+    "timestamp_ms": 7250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "73ef80653f71c0f057254b6faa0b82a068aa43996248d8cdfb38e8cc9cf7aea0"
+  },
+  {
+    "timestamp_ms": 7500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "e7ad43cad90d78753f0428b3e02b024f403336d3f525eb527e6697a2af5e8bc2"
+  },
+  {
+    "timestamp_ms": 7750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "725227cdb57acbe68318bf2f1f75f60469fa5a05e7b872bf4aeda84ffa216952"
+  },
+  {
+    "timestamp_ms": 8000,
+    "scores": {
+      "task_start": 0,
+      "action": 1,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "88f746b17e5689320d7c025a7bc29476793204065b8880625153beabaad59bcf"
+  },
+  {
+    "timestamp_ms": 8250,
+    "scores": {
+      "task_start": 0,
+      "action": 1,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "ade67ce8bc5fbb3c52fd9d7b4c435308dac66b837686522c1fed525005857414"
+  },
+  {
+    "timestamp_ms": 8500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "a14ebc2728b3d9f422eea167bac42981d047792d6595e09beaf69741f8f113a1"
+  },
+  {
+    "timestamp_ms": 8750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "668d42eaee065c6419f13276bd19d530f432e7fda65837ff07d5fead54d258cd"
+  },
+  {
+    "timestamp_ms": 9000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "013032c2c3c8e280",
+    "frame_hash": "3983474c365e4178407e0ab0fc8d976132b3eaa25632c23c0dd0fa85a0144d66"
+  },
+  {
+    "timestamp_ms": 9250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "013032c2c3c8e280",
+    "frame_hash": "6f636bd449ccbd1c57de15fef286c0ecb0cecc3960beed1ea5e440e37fca5404"
+  },
+  {
+    "timestamp_ms": 9500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "013032c2c3c8e280",
+    "frame_hash": "bfc48860495855ee599c2cf43c98b241a7fe761d4d2d0c46b7bc87a895d04fb0"
+  },
+  {
+    "timestamp_ms": 9750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "013032c2c3c8e280",
+    "frame_hash": "e111f13500cd7a7df3a74e356158d26a7f468e7a0e020a9a7d5bdac2d98f74f0"
+  },
+  {
+    "timestamp_ms": 10000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc86c8c8e280",
+    "frame_hash": "8ceee054ca9052d161e5cbdd7e910623e1de553d7f731a1e1c4e136363505186"
+  },
+  {
+    "timestamp_ms": 10250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc86c8c8e280",
+    "frame_hash": "8c2328721f1f05f3c9d778168d59ff8c93f2f66dfa8c0d526210873ff98b8f7e"
+  },
+  {
+    "timestamp_ms": 10500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc86c8c8e280",
+    "frame_hash": "8c2328721f1f05f3c9d778168d59ff8c93f2f66dfa8c0d526210873ff98b8f7e"
+  },
+  {
+    "timestamp_ms": 10750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc86c8c8e280",
+    "frame_hash": "8c2328721f1f05f3c9d778168d59ff8c93f2f66dfa8c0d526210873ff98b8f7e"
+  },
+  {
+    "timestamp_ms": 11000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc86c8c8e280",
+    "frame_hash": "4b7b84b6bb9f2652725cd8cd4c9cf00b6b14a310dca07918302badf6f89e3595"
+  },
+  {
+    "timestamp_ms": 11250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc86c8c8e280",
+    "frame_hash": "2c707710d85c4bf4e3afdaf8d6c103058c14ac65db6c5c5e8b795efcc8aec727"
+  },
+  {
+    "timestamp_ms": 11500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc86c8c8e280",
+    "frame_hash": "095b8cd0e6708779ffc57ee9a285f97947af5dc7d95d6dfa521d3bef55bc9565"
+  },
+  {
+    "timestamp_ms": 11750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc86c8c8e280",
+    "frame_hash": "095b8cd0e6708779ffc57ee9a285f97947af5dc7d95d6dfa521d3bef55bc9565"
+  },
+  {
+    "timestamp_ms": 12000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "40cccc86c8c8e280",
+    "frame_hash": "8003fbd96ade9318c235a326e37b0ed1d59583d6ab7cebad9a121a5a742f8578"
+  },
+  {
+    "timestamp_ms": 12250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "40cccc86c8c8e280",
+    "frame_hash": "621604bb96fa85d58f184a83080551b05dd3e80c8b545a52fa2d53135f296d4b"
+  },
+  {
+    "timestamp_ms": 12500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "40cccc86c8c8e280",
+    "frame_hash": "6d1841bdcc24113b6e96f44bc7d35918589e666c9c57fb240a454c5dd76963e1"
+  },
+  {
+    "timestamp_ms": 12750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "40accc86c8c8e280",
+    "frame_hash": "2667be0a6a60c60fce1ae1611cd8acb3e8d6d0bc6452861bf1a2b3989247e6dd"
+  },
+  {
+    "timestamp_ms": 13000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "00cccc86c8c8e280",
+    "frame_hash": "45a341e4f5989d9a82d8f2c7ff71f8eb57daa90ae3cff71ec32f93d6f554fd85"
+  },
+  {
+    "timestamp_ms": 13250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "40cccc86c8c8e280",
+    "frame_hash": "5a8703978fd0b334f8268d9b22232f05dc2ce22069a4d57d63084b8876177a98"
+  },
+  {
+    "timestamp_ms": 13500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "40cccc86c8c8e280",
+    "frame_hash": "363836a5e23bf72cfa20cf57ab55724a80b04fd4383b07a8cd405be9ba6eaf70"
+  },
+  {
+    "timestamp_ms": 13750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 1,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "40cccc86c8c8e280",
+    "frame_hash": "56183680a0149fe7a5d0294295165911381b8c0d25dbfcbd3de2176a707be2f7"
+  },
+  {
+    "timestamp_ms": 14000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 1
+    },
+    "phash": "413832c2c3c8e280",
+    "frame_hash": "6121397add837ea4fcd591b8efb144f3e426be3f23c7d836bb352113c3eb7d1f"
+  },
+  {
+    "timestamp_ms": 14250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 1
+    },
+    "phash": "413832c2c3c8e280",
+    "frame_hash": "45381e59ccd8f18d6225d93fac986fb92429fee182f8c7e2bba7341926187342"
+  },
+  {
+    "timestamp_ms": 14500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "f9fb93039bc79ac491da6460b73bdb64f6d1403cc8e4ce47f1a963e52160b863"
+  },
+  {
+    "timestamp_ms": 14750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "9249b2c5c6ff9de696ea276f06196c388758f0feb02c2a64fbbe66ad46d75f97"
+  },
+  {
+    "timestamp_ms": 15000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "68fe9a18f1982c5458d4af242467422f74ace3f9b60cbf0b938752b3f8568dcd"
+  },
+  {
+    "timestamp_ms": 15250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "cbed8489b3673f2f22bed64fb8251b23cd2d25db246f5fa2e2b953fded6b9d79"
+  },
+  {
+    "timestamp_ms": 15500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "944b98ec9c7157be92103d2767ff8bb6edcf7c295ca5682fbdb6b34724de0e32"
+  },
+  {
+    "timestamp_ms": 15750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "ca6f63c1af385f2cb3f7414ff4ad5631bcf88c7dcc08123a646af0f44d1fe172"
+  },
+  {
+    "timestamp_ms": 16000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "fbc91b2838503740958b663d4ed2dad67b5ce4cd1ecec8b5650decf6c881665e"
+  },
+  {
+    "timestamp_ms": 16250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "0d3673c961f79e252406c374593ce9f1fbd06d90a9ca83c249488215977ed12b"
+  },
+  {
+    "timestamp_ms": 16500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "0d3673c961f79e252406c374593ce9f1fbd06d90a9ca83c249488215977ed12b"
+  },
+  {
+    "timestamp_ms": 16750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "0d3673c961f79e252406c374593ce9f1fbd06d90a9ca83c249488215977ed12b"
+  },
+  {
+    "timestamp_ms": 17000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "b7b7da1b022bf18e96f5beb55eb62ff4f680a9fdff9854858ab09bfbab724e29"
+  },
+  {
+    "timestamp_ms": 17250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "5495be82e543b74c063cb64b7043fde9e621b20ee966fdff75d32835a6802e50"
+  },
+  {
+    "timestamp_ms": 17500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "5495be82e543b74c063cb64b7043fde9e621b20ee966fdff75d32835a6802e50"
+  },
+  {
+    "timestamp_ms": 17750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "5495be82e543b74c063cb64b7043fde9e621b20ee966fdff75d32835a6802e50"
+  },
+  {
+    "timestamp_ms": 18000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "f243874a8419c9379deba8dab82c66c95e9221bcb17c35e391bf7271086a4bee"
+  },
+  {
+    "timestamp_ms": 18250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "0eb5d9e025981285e7779ee69f4d04465297d9353e08b189165698281c1d27e3"
+  },
+  {
+    "timestamp_ms": 18500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "0eb5d9e025981285e7779ee69f4d04465297d9353e08b189165698281c1d27e3"
+  },
+  {
+    "timestamp_ms": 18750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "0eb5d9e025981285e7779ee69f4d04465297d9353e08b189165698281c1d27e3"
+  },
+  {
+    "timestamp_ms": 19000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "403032c2c3c8e280",
+    "frame_hash": "3013034b47c2691fffbe21c55cfa29107b9de78c99529d15edef0959c41e83d8"
+  },
+  {
+    "timestamp_ms": 19250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "403032c2c3c8e280",
+    "frame_hash": "859bbd2b5a231b540affb3040c30bc0be42a484fed7ee452d6c51b4a1893350e"
+  },
+  {
+    "timestamp_ms": 19500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "403032c2c3c8e280",
+    "frame_hash": "f4c25a3c888bbccf510cd33a187efad2499e59c03a32b14501bc25ca986e5dc6"
+  },
+  {
+    "timestamp_ms": 19750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "403032c2c3c8e280",
+    "frame_hash": "963436b604ade8cbca98153a691a9344b6968e9cdeae86211ae4a8936146e496"
+  },
+  {
+    "timestamp_ms": 20000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "5ebb84e4519310d578c119d167d22edc4d55921127e424bb3c5e5404f42720e5"
+  },
+  {
+    "timestamp_ms": 20250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "58e2eaefaf82a0e9aa2d985fe192ffc9a2f1e4a7a443677af188e6e53ba3ae54"
+  },
+  {
+    "timestamp_ms": 20500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413230c2c3c8e280",
+    "frame_hash": "1d7315cdda20b029b2602a6e7ae0485e468f5827b545285e3e2f669e5da66140"
+  },
+  {
+    "timestamp_ms": 20750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413230c2c3c8e280",
+    "frame_hash": "da1e61ed1b772f883704edf341ec2ac9e2165503d8940dfc5554edf63cbac481"
+  },
+  {
+    "timestamp_ms": 21000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "8ef0e2616a44bf8b9cc1850fab3aac3ac0fc86ec4390811430c82cebcde0fe48"
+  },
+  {
+    "timestamp_ms": 21250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "b1ddeb1518d54f793f96f18e4f3e58cc4ae03c6535608640a4a50d40a57be16a"
+  },
+  {
+    "timestamp_ms": 21500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "cc9dc318468b34302edb76e408e98cb25694e09dbd850b76a177a35ad64803d0"
+  },
+  {
+    "timestamp_ms": 21750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "1667183f069b9a2248637a7bd39153b0e23c49df84f21805e1ad04fc2732b999"
+  },
+  {
+    "timestamp_ms": 22000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "f32f0d97ae86f6abde2929f6c5c93d4a0b8c09fb77271348d96f857c079711fe"
+  },
+  {
+    "timestamp_ms": 22250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "458b9a1d5272610f4b44b98f03df7c8dad6247a6e48cb8ce2d7c353acadd1199"
+  },
+  {
+    "timestamp_ms": 22500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "045979b4555c1880939601d32cc431132360733aa1906c1e0a061601a5dd425a"
+  },
+  {
+    "timestamp_ms": 22750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "46995cfbc6765dd711966883af2314791a865aa7084692546bb0fb7e4bff7d6c"
+  },
+  {
+    "timestamp_ms": 23000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "fbab4f6941bf79b06da5138efe57b2e723d148cd473b32b47cc65721b46deb4d"
+  },
+  {
+    "timestamp_ms": 23250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "df35f838f2607bca36c37177cf2d1cfaaebd7d294e12eea1371bb70287484753"
+  },
+  {
+    "timestamp_ms": 23500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413632c2c3c8e280",
+    "frame_hash": "0b2465b7bbf0c6a0a8160306772f96ea045d75027e16e444c6fd4dba1bdf5814"
+  },
+  {
+    "timestamp_ms": 23750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413632c2c3c8e280",
+    "frame_hash": "a62615f4abed4cb885e7b65c8c0c38259fecbea8e74412a623423d6a9f734d6a"
+  },
+  {
+    "timestamp_ms": 24000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413a32c2c3c8e280",
+    "frame_hash": "c766ec2b8067be9c384fd7c3c888b612f3490afa893ba6f5c661b9a8cb8caf26"
+  },
+  {
+    "timestamp_ms": 24250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413a32c2c3c8e280",
+    "frame_hash": "bc065ea08f78c53d2ad66189b53fa560ac7ff19127f7066e671d0193ce9962f5"
+  },
+  {
+    "timestamp_ms": 24500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "732eac77312bc9e1e8e11b41d1de5fcd428c401261104ef4223a6001f876ba1d"
+  },
+  {
+    "timestamp_ms": 24750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "7d41acfcfeba4d6536c05e2b735590738070dd8af5d27f62f30b265cf91a8e40"
+  },
+  {
+    "timestamp_ms": 25000,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "b5f30919f159f9f956a4b383c50b482f749b61d1349563b2ac8871889843170c"
+  },
+  {
+    "timestamp_ms": 25250,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "37a95559950535a503b1f1dd3c92d304cda75b9c93591f78dfa6d24d5556d3f8"
+  },
+  {
+    "timestamp_ms": 25500,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "49b474119816d39ea4e4ec86370e5e7a6c4fcaba1db626f6aed6f62005661e97"
+  },
+  {
+    "timestamp_ms": 25750,
+    "scores": {
+      "task_start": 1,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413232c2c3c8e280",
+    "frame_hash": "fc29733b7fc9764bde3d2fe3a991fa1cf581dca727611082a6ba2fdb93307d4d"
+  },
+  {
+    "timestamp_ms": 26000,
+    "scores": {
+      "task_start": 0,
+      "action": 1,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "88f746b17e5689320d7c025a7bc29476793204065b8880625153beabaad59bcf"
+  },
+  {
+    "timestamp_ms": 26250,
+    "scores": {
+      "task_start": 0,
+      "action": 1,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "ade67ce8bc5fbb3c52fd9d7b4c435308dac66b837686522c1fed525005857414"
+  },
+  {
+    "timestamp_ms": 26500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "a14ebc2728b3d9f422eea167bac42981d047792d6595e09beaf69741f8f113a1"
+  },
+  {
+    "timestamp_ms": 26750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "668d42eaee065c6419f13276bd19d530f432e7fda65837ff07d5fead54d258cd"
+  },
+  {
+    "timestamp_ms": 27000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "013032c2c3c8e280",
+    "frame_hash": "3983474c365e4178407e0ab0fc8d976132b3eaa25632c23c0dd0fa85a0144d66"
+  },
+  {
+    "timestamp_ms": 27250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "013032c2c3c8e280",
+    "frame_hash": "6f636bd449ccbd1c57de15fef286c0ecb0cecc3960beed1ea5e440e37fca5404"
+  },
+  {
+    "timestamp_ms": 27500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "013032c2c3c8e280",
+    "frame_hash": "bfc48860495855ee599c2cf43c98b241a7fe761d4d2d0c46b7bc87a895d04fb0"
+  },
+  {
+    "timestamp_ms": 27750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 1,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "013032c2c3c8e280",
+    "frame_hash": "e111f13500cd7a7df3a74e356158d26a7f468e7a0e020a9a7d5bdac2d98f74f0"
+  },
+  {
+    "timestamp_ms": 28000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc96c8c8e280",
+    "frame_hash": "5f9a65544d1dd08e8cce2722eaeebd3ec8f2f41925b6d28804c230a40de5a7a7"
+  },
+  {
+    "timestamp_ms": 28250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc96c8c8e280",
+    "frame_hash": "f13d33816d0e861ae7a57f1428f246af7744c88f83af2330b6f3d3670a1942e1"
+  },
+  {
+    "timestamp_ms": 28500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc96c8c8e280",
+    "frame_hash": "f13d33816d0e861ae7a57f1428f246af7744c88f83af2330b6f3d3670a1942e1"
+  },
+  {
+    "timestamp_ms": 28750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc96c8c8e280",
+    "frame_hash": "f13d33816d0e861ae7a57f1428f246af7744c88f83af2330b6f3d3670a1942e1"
+  },
+  {
+    "timestamp_ms": 29000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc96c8c8e280",
+    "frame_hash": "f0993a036d83ba58a101ba5666c9dd1fb7757178de1977a80daed907884cf869"
+  },
+  {
+    "timestamp_ms": 29250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc96c8c8e280",
+    "frame_hash": "8879fed2d7df787ecdc8b1c115f0a5e80c56f49e1dbaa93242fcffdbe6337c9a"
+  },
+  {
+    "timestamp_ms": 29500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc96c8c8e280",
+    "frame_hash": "ca2c9da21ec3ecb524fbe92e8e4dde8b72e0ae522847a2515562cabc9f5b1b7a"
+  },
+  {
+    "timestamp_ms": 29750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc96c8c8e280",
+    "frame_hash": "c56df8de6899bab92fc05d10619e1fbe81f6035422f3ae15cf99a1749ddffe52"
+  },
+  {
+    "timestamp_ms": 30000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "40cccc96c8c8e280",
+    "frame_hash": "349ff29129000afe3adca276ed653eb89789e4e717c2d9bb879695ddd8becc36"
+  },
+  {
+    "timestamp_ms": 30250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "40cccc96c8c8e280",
+    "frame_hash": "a3e29ba089cc777dd8ea7b95e9686423ef96eb9e4d9458de397e099d099bed1d"
+  },
+  {
+    "timestamp_ms": 30500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "40cccc96c8c8e280",
+    "frame_hash": "5ba2b5160a35ba9a7f563cc83e964c8a88c5e5a8ba32f9ead05e8f82bc1b30c6"
+  },
+  {
+    "timestamp_ms": 30750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "40accc96c8c8e280",
+    "frame_hash": "52ffc406d010902975db5cc2a6bf49e732a36855bd5baf952c658add447a82b1"
+  },
+  {
+    "timestamp_ms": 31000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41c8cc96c8c8e280",
+    "frame_hash": "b5a2222abe5e81fe1be9c5ad069086c9d76d357dfaf872fb663b93edc1724f5f"
+  },
+  {
+    "timestamp_ms": 31250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc96c8c8e280",
+    "frame_hash": "6041da475c1cc6d96e57744d0efb34041c442e5fc7929dc268db99dd3bf7fd60"
+  },
+  {
+    "timestamp_ms": 31500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc96c8c8e280",
+    "frame_hash": "cc2e2c50945c9d27afd9ab964e10c108a241958790b4610135c9617abdbcd789"
+  },
+  {
+    "timestamp_ms": 31750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 1,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "41cccc96c8c8e280",
+    "frame_hash": "b59a2afd18c7b9344a63276b74be992de63a6aa57c1cf4444937dcb3a53afa56"
+  },
+  {
+    "timestamp_ms": 32000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 1
+    },
+    "phash": "413832c2c3c8e280",
+    "frame_hash": "086a47bc6e1544093397fcc070bd7643c1211044dcb8a34f5ffbe3ba694b5acc"
+  },
+  {
+    "timestamp_ms": 32250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 1
+    },
+    "phash": "413832c2c3c8e280",
+    "frame_hash": "3a4620dc0e2364b9f3f266edbb94a824caa54f920c211ce1b9f050c37faff021"
+  },
+  {
+    "timestamp_ms": 32500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "ced0e80faa3675123963f747f866f0335d25cefd85f7ea7f772831a16d58915c"
+  },
+  {
+    "timestamp_ms": 32750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "5e775b550f75081c7ae7f13270ab92dc0efccb92cc34b3a2aa500522285c2768"
+  },
+  {
+    "timestamp_ms": 33000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "68fe9a18f1982c5458d4af242467422f74ace3f9b60cbf0b938752b3f8568dcd"
+  },
+  {
+    "timestamp_ms": 33250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "cbed8489b3673f2f22bed64fb8251b23cd2d25db246f5fa2e2b953fded6b9d79"
+  },
+  {
+    "timestamp_ms": 33500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "944b98ec9c7157be92103d2767ff8bb6edcf7c295ca5682fbdb6b34724de0e32"
+  },
+  {
+    "timestamp_ms": 33750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "ca6f63c1af385f2cb3f7414ff4ad5631bcf88c7dcc08123a646af0f44d1fe172"
+  },
+  {
+    "timestamp_ms": 34000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "fbc91b2838503740958b663d4ed2dad67b5ce4cd1ecec8b5650decf6c881665e"
+  },
+  {
+    "timestamp_ms": 34250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "0d3673c961f79e252406c374593ce9f1fbd06d90a9ca83c249488215977ed12b"
+  },
+  {
+    "timestamp_ms": 34500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "0d3673c961f79e252406c374593ce9f1fbd06d90a9ca83c249488215977ed12b"
+  },
+  {
+    "timestamp_ms": 34750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "0d3673c961f79e252406c374593ce9f1fbd06d90a9ca83c249488215977ed12b"
+  },
+  {
+    "timestamp_ms": 35000,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "47bd91199d009168d62665c2ac901303e95c37509a27ec9e935c1f219050ae2f"
+  },
+  {
+    "timestamp_ms": 35250,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "9e6370f1666f50e1492fa674030f2e50e6e7cc0fb2b523901a8ee4cd5977dab1"
+  },
+  {
+    "timestamp_ms": 35500,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "9e6370f1666f50e1492fa674030f2e50e6e7cc0fb2b523901a8ee4cd5977dab1"
+  },
+  {
+    "timestamp_ms": 35750,
+    "scores": {
+      "task_start": 0,
+      "action": 0,
+      "waiting": 0,
+      "error": 0,
+      "success": 0,
+      "clear": 1,
+      "reset": 0
+    },
+    "phash": "413032c2c3c8e280",
+    "frame_hash": "9e6370f1666f50e1492fa674030f2e50e6e7cc0fb2b523901a8ee4cd5977dab1"
+  }
+]

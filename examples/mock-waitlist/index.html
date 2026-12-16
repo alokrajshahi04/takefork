@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loopline · Mock waitlist</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; font: 17px/1.25 Arial, sans-serif; color: #132a29; background: #e7eded; min-height: 100vh; display: grid; place-content: center; }
+main { width: min(740px, 95vw); height: 430px; border: 1px solid #b6cac8; border-radius: 20px; background: #fff; display:grid; grid-template-rows: 76px 1fr; overflow:hidden; box-shadow:0 11px 32px #213a3b10 }
+header { display: flex; align-items: center; gap:12px; padding:0 35px; border-bottom:1px solid #dfe6e6; font-size:26px; font-weight:700; letter-spacing:-1.25px; }
+header small { margin-left:auto; color:#4e6462; font-size:14px; letter-spacing:1px; font-weight:500 }
+main > section { padding:32px 38px; display:flex; flex-direction:column; justify-content:center }
+h1 { margin:0 0 12px; font-size:54px; line-height:1; letter-spacing:-2.5px }
+p { margin:0 0 32px; font-size:23px; font-weight:400; color:#425957 }
+form { display:flex; flex-wrap:wrap; gap:10px }
+form label { width:100%; font-weight:600; }
+input, button { height:64px; font:500 23px/1 Arial, sans-serif; border:2px solid #a1b8b7; border-radius:10px; background:#fff; color:#132a29; padding:0 18px; }
+input { min-width:0; flex:1; caret-color:transparent; }
+input:focus { outline:3px solid #387474; outline-offset:1px }
+button { font-weight:600; letter-spacing:-.5px; cursor:pointer; }
+button:hover { background:#d6e3e0 }
+button[type=submit] { min-width:204px; border-color:#132a29; background:#132a29; color:white }
+button[type=submit]:hover { background:#285754 }
+button:disabled { cursor:progress }
+#result { display:flex; align-items:center; text-align:center; justify-content:center; gap:15px; }
+#result h1 { color:var(--ink); font-size:62px; margin:0; }
+#result p { margin:0 }
+#result button { height:45px; font-size:17px; padding:0 21px; margin-top:2px }
+[data-state=success] { --ink:#146247; --wash:#e3f5e9 }
+[data-state=error] { --ink:#aa2d21; --wash:#fbe8e6 }
+#result .symbol { display:grid; place-content:center; width:64px;height:64px;background:var(--wash);border-radius:50%;color:var(--ink);font-size:44px; font-weight:700; }
+[hidden] {display:none !important }
+#cursor { pointer-events:none; position:fixed; top:0;left:0; filter:drop-shadow(1px 2px 2px #0005); }
+</style>
+<main data-state="form">
+<header><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#15584c" stroke-width="4"><ellipse cx="11" cy="16" rx="8" ry="12" transform="rotate(25 11 16)"/><ellipse cx="21" cy="16" rx="8" ry="12" transform="rotate(25 21 16)"/></svg>
+Loopline <small>STAGED SAMPLE</small></header>
+<section id="entry"><h1>Join the waitlist</h1><p>Get an invitation when we open.</p>
+<form><label for="email">Email address</label><input type="email" id="email" required placeholder="you@example.test" autocomplete="off"><button type="submit">Join waitlist</button></form></section>
+<section id="result" aria-live="polite" hidden><div class="symbol"></div><h1></h1><p></p><button type="button" id="again">Try again</button></section>
+</main>
+<svg id="cursor" width="24" height="30" viewBox="0 0 24 30" hidden><path d="M2 2L21 16L12 17L17 26L12 28L8 19L2 24Z" fill="#131b1a" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
+<script>
+const main = document.querySelector("main"), entry = document.querySelector("#entry"), result = document.querySelector("#result");
+const form = document.querySelector("form"), submit = form.querySelector("button"), reset = document.querySelector("#again");
+let count = 0, ticker;
+function setState(name) {
+  main.dataset.state = name;
+  main.dispatchEvent(new CustomEvent('change-state', { detail: name }));
+}
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  if (submit.disabled) return;
+  const success = ++count > 1;
+  setState("pending");
+  let tick = 1;
+  submit.disabled = true;
+  submit.textContent = "Joining.";
+  ticker = setInterval(() => { submit.textContent = "Joining" + ".".repeat(1 + tick++ % 3); }, 300);
+  setTimeout(() => {
+    clearInterval(ticker);
+    entry.hidden = true;
+    result.hidden = false;
+    result.querySelector(".symbol").textContent = success ? "✓" : "!";
+    result.querySelector("h1").textContent = success ? "You’re on the list." : "Couldn’t join.";
+    result.querySelector("p").textContent = success ? "We’ll send an invitation by email." : "Try again.";
+    reset.textContent = success ? "Start over" : "Back to form";
+    setState(success ? "success" : "error");
+  }, 2000);
+});
+reset.addEventListener("click", () => {
+  form.reset();
+  submit.disabled = false;
+  submit.textContent = "Join waitlist";
+  result.hidden = true;
+  entry.hidden = false;
+  setState("form");
+});
+// The pointer mirrors the browser's actual mouse events during recording.
+if (location.hash === "#capture") {
+  const cursor = document.querySelector("#cursor");
+  document.addEventListener("mousemove", e => {
+    cursor.removeAttribute("hidden");
+    cursor.style.transform = "translate(" + (e.clientX - 2) + "px," + (e.clientY - 2) + "px)";
+  });
+}
+</script>
+</html>

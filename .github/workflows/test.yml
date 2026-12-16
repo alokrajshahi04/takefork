@@ -1,0 +1,66 @@
+name: Offline checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GEMINI_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: System dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y ffmpeg
+          python -m pip install uv==0.13.15
+      - name: Rebuild the checked-in review app
+        working-directory: apps/review
+        run: |
+          npm ci
+          npm run build
+          git diff --exit-code -- ../../src/takefork/_ui
+      - name: Check locks and install the wheel
+        run: |
+          uv lock --check
+          uv export --frozen --no-dev --no-emit-project -o requirements.lock > /dev/null
+          git diff --exit-code -- requirements.lock
+          echo "TAKEFORK_HOME=$RUNNER_TEMP/takefork-checks" >> "$GITHUB_ENV"
+          uv sync --locked --no-editable
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Formatting, types and deterministic tests
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+          mypy src/takefork
+          pytest -q
+      - name: Smoke test outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          takefork doctor
+          takefork sample --project sample
+          takefork query sample --where "error >= 0.85" --format json
+          takefork export sample --demo --evidence --report --out offline-proof --confirm --approve-evidence
+          test -s offline-proof/demo.mp4
+          test -s offline-proof/evidence/attempt-a.mp4
+          test -s offline-proof/report.md
+      - name: Browser workflow
+        working-directory: apps/review
+        run: |
+          if command -v google-chrome >/dev/null; then
+            export TAKEFORK_BROWSER="$(command -v google-chrome)"
+          else
+            npx playwright install --with-deps chromium
+          fi
+          npm test

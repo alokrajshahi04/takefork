@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TakeFork — Turn a screen recording into a demo and a bug clip</title>
+  <meta name="description" content="Compare failed and successful takes, export a clean demo and save timestamped evidence. Open source. Try the sample without an API key.">
+  <meta name="theme-color" content="#F7F5EF">
+  <link rel="canonical" href="https://github.com/alokrajshahi04/takefork">
+  <meta property="og:url" content="https://github.com/alokrajshahi04/takefork">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TakeFork · Keep the demo. Save the bug.">
+  <meta property="og:description" content="One screen recording, two useful files. Replay the failed and successful attempts from the same action.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/alokrajshahi04/takefork/main/apps/site/assets/social.png">
+  <meta property="og:image:alt" content="Side by side, the same waitlist form reports Couldn't join at 00:10, and You're on the list at 00:28.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/fork.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top stack">
+  <a class="brand" href="#content"><img src="assets/fork.svg" alt="" width="34" height="34"> TakeFork</a>
+  <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#install">Install</a><a href="https://github.com/alokrajshahi04/takefork">GitHub ↗</a></nav>
+</header>
+<main id="content">
+  <section class="hero stack" aria-label="TakeFork sample">
+    <div class="story">
+      <p class="kicker"><span class="dot"></span> Open source &nbsp;/&nbsp; Screen recordings</p>
+      <h1>Keep the demo.<br><span>Save the bug.</span></h1>
+      <p class="lede">Turn one screen recording into a clean demo and a clip of what went wrong. Replay both attempts from the same click.</p>
+      <div class="cta">
+        <button type="button" id="compare" class="primary enhanced"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1v14l12-7Z"/></svg><span>Compare the takes</span></button>
+        <a href="https://github.com/alokrajshahi04/takefork" class="link">View on GitHub ↗</a>
+      </div>
+      <p class="fine">Sample replay · No key needed</p>
+    </div>
+    <div class="proof" id="proof">
+      <div class="player" data-mode="both">
+        <div class="titlebar"><span><span class="rec-icon"></span> source.mp4</span><span>36s / staged sample</span></div>
+        <div class="screens">
+          <figure id="failure">
+            <figcaption><span class="bad">A / Failed</span><time id="clock-a">00:10</time></figcaption>
+            <video id="a" preload="none" muted playsinline poster="assets/failed.webp" aria-label="Attempt A. Couldn’t join. Try again." data-src="assets/evidence/attempt-a.mp4" width="960" height="540"></video>
+          </figure>
+          <figure id="success">
+            <figcaption><span class="good">B / Worked</span><time id="clock-b">00:28</time></figcaption>
+            <video id="b" preload="none" muted playsinline poster="assets/worked.webp" aria-label="Attempt B. You’re on the list." data-src="assets/demo.mp4" width="960" height="540"></video>
+          </figure>
+        </div>
+        <div class="transport enhanced">
+          <button type="button" id="play" aria-label="Play" title="Play or pause"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path id="play-icon" fill="currentColor" d="M6 3L21 12L6 21Z"/></svg></button>
+          <div class="rail">
+            <label class="marker" for="slider">Same submit action</label>
+            <input id="slider" type="range" min="-5" max="5" step="0.05" value="2" aria-label="Seconds from submit" aria-valuetext="2 seconds after submit">
+          </div>
+          <output id="offset" for="slider">+2.0s</output>
+          <button type="button" id="inspect" title="Inspect full frames" aria-label="Inspect full frames"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+        <div class="modes enhanced" role="group" aria-label="Choose footage">
+          <button data-mode="both" type="button" aria-pressed="true">Both takes</button>
+          <button data-mode="demo" type="button" aria-pressed="false">Clean demo</button>
+          <button data-mode="bug" type="button" aria-pressed="false">Bug clip</button>
+        </div>
+      </div>
+      <div class="caption">
+        <p id="status" role="status" aria-live="polite">Same action. Two different results.</p>
+        <button id="restore" type="button" class="under" hidden>Show the cut take</button>
+        <a href="#report" id="read" class="under" hidden>Read sample report</a>
+      </div>
+      <noscript>Staged replay: A says “Couldn’t join” and B says “You’re on the list.” <a href="#files">Download the silent clips</a>.</noscript>
+    </div>
+  </section>
+  <section class="stack section files" id="files">
+    <div class="subhead"><p class="kicker">01 / The output</p><h2>One recording, two useful files.</h2></div>
+    <div class="film">
+      <div class="film-label"><span>00:00</span><span>Original recording · 36s</span><span>00:36</span></div>
+      <div class="strip" aria-hidden="true"><div id="cut-a"></div><div id="cut-b"></div></div>
+      <div class="ranges"><span>A · 03–13s</span><span>B · 18–32s</span></div>
+    </div>
+    <div class="downloads">
+      <div class="file">
+        <button type="button" data-watch="bug" class="enhanced under">Play bug clip ↗</button>
+        <a href="assets/evidence/attempt-a.mp4" download="attempt-a.mp4">evidence/attempt-a.mp4 · 10s <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="file">
+        <button type="button" data-watch="demo" class="enhanced under">Play clean demo ↗</button>
+        <a href="assets/demo.mp4" download="demo.mp4">demo.mp4 · 14s <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="extras"><a href="assets/report.md" download>Download report.md ↓</a><a href="assets/manifest.json" download>Manifest ↓</a><a href="https://github.com/alokrajshahi04/takefork/tree/main/examples/sample">Source recording ↗</a></div>
+    <details id="report"><summary>Read sample report</summary>
+      <div class="report"><p><b>Task:</b> Join the waitlist. <b>Expected:</b> A confirmation says I joined.</p>
+        <p><b>A.</b> Submit at 00:08. “Couldn’t join. Try again.” at 00:10. <a href="assets/evidence/attempt-a.mp4">Evidence · 00:03–00:13</a>.</p>
+        <p><b>B.</b> Submit at 00:26. “You’re on the list.” at 00:28. <a href="assets/demo.mp4">Demo · 00:18–00:32</a>.</p>
+        <p><b>Cause unknown.</b> Staged, hand-labeled sample. No Gemini call or manual edits. In this recording the outcomes differ exactly two seconds after submit.</p>
+      </div>
+    </details>
+  </section>
+  <section class="stack section" id="how">
+    <div class="subhead"><p class="kicker">02 / How it works</p><h2>How the takes line up.</h2></div>
+    <ol class="steps"><li>Tell TakeFork what success looks like.</li><li>Gemini scores selected frames for actions, errors and confirmations.</li><li>Review the match and export both clips locally.</li></ol>
+    <p>Sampling may miss a brief message. Inspect the original before sharing. <a class="under" href="https://github.com/alokrajshahi04/takefork/blob/main/docs/live-evaluation.md">See the evaluation ↗</a></p>
+  </section>
+  <section class="stack section" id="query">
+    <div class="subhead"><p class="kicker">03 / CLI</p><h2>Query what you’ve already scanned.</h2></div>
+    <p>Filter stored observations locally. No new API calls.</p>
+    <div class="code"><pre><code id="cmd">takefork query sample --where "error &gt;= 0.85" --format json</code></pre><button type="button" data-copy="cmd" class="enhanced">Copy</button></div>
+    <p class="example">Hand-labeled sample: <a href="#proof" id="show-error" class="under">00:10 · error = 1</a>. This is a fixture label, not a measured probability.</p>
+  </section>
+  <section class="stack section" id="install">
+    <div class="subhead"><p class="kicker">04 / Install</p><h2>Try it on your machine.</h2></div>
+    <p>Use Python 3.11+ with <code>ffmpeg</code> and <code>ffprobe</code> on PATH. For your own footage, set <code>GEMINI_API_KEY</code> locally. Review selected frames, costs and request limits before sending anything to Google. Exports are silent and stay local.</p>
+    <div class="platforms enhanced" role="group" aria-label="Installation platform">
+      <button type="button" data-install="unix" aria-pressed="true">Linux / macOS</button>
+      <button type="button" data-install="win" aria-pressed="false">Windows</button>
+    </div>
+    <div id="unix"><p class="fine">Bash · Linux checkout. macOS not verified.</p>
+      <div class="code"><pre><code id="linux-code">git clone https://github.com/alokrajshahi04/takefork.git
+cd takefork
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.lock
+python -m pip install --no-deps .
+takefork doctor
+takefork sample --project sample
+takefork review sample</code></pre><button type="button" data-copy="linux-code" class="enhanced">Copy</button></div>
+    </div>
+    <div id="win"><p class="fine">PowerShell · Windows not verified.</p>
+      <div class="code"><pre><code id="windows-code">git clone https://github.com/alokrajshahi04/takefork.git
+cd takefork
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.lock
+python -m pip install --no-deps .
+takefork doctor
+takefork sample --project sample
+takefork review sample</code></pre><button type="button" data-copy="windows-code" class="enhanced">Copy</button></div>
+    </div>
+  </section>
+  <section class="stack section" id="privacy">
+    <div class="subhead"><p class="kicker">05 / Privacy</p><h2>Before you share a recording.</h2></div>
+    <details><summary>Does my video leave my device?</summary><p>The original stays local. With your approval, selected frames, task and checks go to Google. Frames can expose private details. Exclude sensitive ranges before analysis. Deleting locally doesn’t delete data already sent. <a href="https://github.com/alokrajshahi04/takefork/blob/main/docs/privacy.md">Data handling ↗</a></p></details>
+    <details><summary>Do I need a key?</summary><p>No key for this staged sample. Live analysis uses your Gemini key and may incur charges. Free-tier content may be used to improve Google products; terms differ by region. Check <a href="https://ai.google.dev/gemini-api/docs/pricing">pricing</a> and <a href="https://ai.google.dev/gemini-api/terms">terms</a>.</p></details>
+    <details><summary>What if it misses a failure?</summary><p>Inspect the recording, mark the correct range manually and preview the result. A short-lived message may fall between sampled frames.</p></details>
+    <details><summary>Can it tell me why my app broke?</summary><p>No. A recording shows what appeared on screen. Use the bug clip alongside logs, traces and a reproducible test to investigate the cause.</p></details>
+  </section>
+  <section class="stack section next">
+    <h2>Have a recording that fooled TakeFork?</h2>
+    <p><a href="https://github.com/alokrajshahi04/takefork/issues/new?template=recording-case.md" class="under">Describe a safe reproduction ↗</a>. Please don’t upload private footage.</p>
+    <div class="cta"><a class="primary" href="https://github.com/alokrajshahi04/takefork">Star on GitHub ↗</a><a href="https://github.com/alokrajshahi04/takefork/tree/main/docs" class="link">Read the docs ↗</a></div>
+  </section>
+</main>
+<footer class="stack"><span>TakeFork · Tolti Labs</span><nav aria-label="Project links">
+  <a href="https://github.com/alokrajshahi04/takefork/blob/main/LICENSE">License</a>
+  <a href="https://github.com/alokrajshahi04/takefork/blob/main/docs/privacy.md">Privacy</a>
+  <a href="https://github.com/alokrajshahi04/takefork/blob/main/CONTRIBUTING.md">Contributors</a>
+  <a href="https://github.com/alokrajshahi04/takefork">Source ↗</a>
+</nav></footer>
+<dialog id="frames" aria-labelledby="frames-title"><div><h2 id="frames-title">Full frames</h2><button class="under" type="button" id="close">Close ×</button></div><div id="captures"></div></dialog>
+</body>
+</html>

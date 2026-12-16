@@ -1,0 +1,5 @@
+version: 1
+detectors:
+  confirmation_visible:
+    question: "Is a confirmation of joining visible in the designated frame?"
+    threshold: 0.85

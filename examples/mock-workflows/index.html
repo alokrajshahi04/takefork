@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Staged workflows · no network</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<style>
+* { box-sizing:border-box }
+body { margin:0; font:18px/1.3 Arial,sans-serif; background:#f1f0ec; color:#121617 }
+header { display:flex; align-items:center; justify-content:space-between; padding:16px 38px; font-weight:700; font-size:22px; background:var(--ink); color:white }
+small { font-size:14px; letter-spacing:.05em }
+main { margin:25px auto; width:685px; background:#fff; border:1px solid #c5c9c7; padding:26px 32px; border-radius:14px }
+h1 { margin:0 0 8px; font-size:39px; letter-spacing:-1.5px }
+p { margin:0 0 20px; color:#435251 }
+label { font-weight:bold }
+input,select,button { font:inherit; border:1px solid #657372; min-width:0; padding:11px 13px; border-radius:5px; color:#232b2a; background:white }
+button { font-weight:bold; color:white; background:var(--ink); border-color:var(--ink) }
+button:hover { filter:brightness(1.18) }
+button:disabled { color:#f1f4f6; background:#415259 }
+.controls { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-top:6px }
+.controls input,.controls select { flex:1 }
+output { display:block; background:#f6eee5; padding:20px 16px; font-size:28px; letter-spacing:-.5px; font-weight:bold; color:#78340c; border-left:5px solid currentColor; margin-bottom:20px }
+output.ok { background:#edf7ef; color:#164731 }
+[hidden] { display:none !important }
+aside { color:#8c2f16; position:absolute; bottom:10px; right:28px; padding:5px 12px; font-size:16px; font-weight:bold }
+body.alternate { background:#edf0f5; padding-left:177px; font-family:Georgia,serif }
+.alternate header { position:absolute; inset:0 auto 0 0; width:177px; flex-direction:column; align-items:start; padding:31px 17px; line-height:1.6; font:700 25px/1.3 Arial,sans-serif }
+.alternate header b { display:block; margin-bottom:10px; font-size:32px }
+.alternate main { width:560px; padding:28px 32px; margin-top:47px; border-radius:3px; border:0; border-top:4px solid var(--ink) }
+.alternate .controls { flex-direction:column; align-items:stretch }
+.alternate button, .alternate input, .alternate select { font-family:Arial,sans-serif }
+.alternate button { align-self:start; margin-top:5px }
+.alternate output { font-family:Arial,sans-serif; font-size:26px; border:0; padding:14px; }
+</style>
+<header><span><b>◈</b> <span id="studio"></span></span><small>STAGED SAMPLE</small></header>
+<main>
+<h1></h1><p></p>
+<form><label for="control"></label><div class="controls"><button type="submit"></button></div></form>
+<section hidden><output></output><button id="reset" type="button">Back to task</button></section>
+</main>
+<aside hidden>Calendar sync failed yesterday</aside>
+<script>
+const fixtures={
+  form:['North Meet','#7b2634','Register for a workshop','Open studio · 14:00','Email address','email','Register','Registering…','Registration failed. Try again.','Registration confirmed.'],
+  import:['Papertrail','#253c57','Import a CSV','Add rows to the inventory table.','Choose a CSV file','file','Import rows','Reading file…','Couldn’t import the CSV.','Imported 2 rows.'],
+  settings:['Postbox','#5d3955','Digest settings','Choose how often we send updates.','Digest frequency',['Daily','Weekly'],'Save changes','Saving…','Couldn’t save your settings.','Settings saved.'],
+  search:['Juniper','#254336','Find a book','Search the library catalog.','Search term','search','Search','Searching…','Search failed. Try again.','1 result: Field Notes'],
+  checkout:['Paper Shop','#743c20','Mock checkout','One notebook · Test order, no charge','Delivery',['Choose a method','Pick up in store'],'Place test order','Placing order…','Test order failed.','Test order confirmed.']
+};
+const params=new URLSearchParams(location.search);
+const key=params.get('workflow'), outcomes=params.get('outcomes').split(','), delays=params.get('delays').split(',').map(Number);
+const [studio,ink,title,hint,label,control,submitText,waiting,error,success]=fixtures[key];
+const $ = sel => document.querySelector(sel), form=$('form'), submit=$('[type=submit]'), result=$('section'), text=$('output');
+document.body.classList.toggle('alternate',params.get('split')==='holdout');
+document.body.style.setProperty('--ink',ink);
+$('aside').hidden=params.get('distractor')!=='yes';
+$('#studio').textContent=studio; $('h1').textContent=title; $('p').textContent=hint;
+$('label').textContent=label; submit.textContent=submitText;
+const field=document.createElement(Array.isArray(control)?'select':'input');
+if (Array.isArray(control)) {
+  control.forEach(option => field.add(new Option(option,option)));
+} else {
+  field.type=control;
+  if(control==='file') field.accept='.csv';
+}
+field.id='control'; field.required=true; field.autocomplete='off';
+$('.controls').prepend(field);
+let n=0;
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if (submit.disabled || n>=outcomes.length) return;
+  const worked=outcomes[n]==='success';
+  submit.disabled=true; submit.textContent=waiting;
+  setTimeout(()=>{
+    text.textContent=worked?success:error;
+    text.className=worked?'ok':'';
+    form.hidden=true;
+    result.hidden=false;
+  },delays[n++]);
+});
+$('#reset').addEventListener('click',()=>{
+  form.reset(); submit.disabled=false; submit.textContent=submitText;
+  form.hidden=false; result.hidden=true;
+});
+</script>
+</html>
