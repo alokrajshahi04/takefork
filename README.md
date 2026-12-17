@@ -6,6 +6,8 @@
 
 [Original 36 s recording](examples/sample/source.mp4) · [Clean demo, 14 s](apps/site/assets/demo.mp4) · [Bug clip, 10 s](apps/site/assets/evidence/attempt-a.mp4) · [Report](apps/site/assets/report.md) · [Manifest](apps/site/assets/manifest.json)
 
+**Keep a QA handoff together.** A raw bug recording is useful for context. TakeFork adds a clean comparison take, precise source timestamps, and a report whose local clip links survive sharing as one optional ZIP. It does not diagnose the cause.
+
 **Manual-review preview.** The example above is a real recording of a fictional local form, replayed with [hand labels](docs/sample-provenance.md). It isn't a Gemini result. Automatic analysis uses an optional Gemini Decision 2 adapter. Its live accuracy, real account usage and latency remain unverified. Inspect every proposed take.
 
 ## Try it without a key
@@ -50,7 +52,7 @@ If script activation is disabled, skip it and use `.\.venv\Scripts\python.exe` a
 
 1. In the local tab, play the clean take, then choose **Show the cut take**. The same submit action occurs at **00:08** and **00:26** in the source. Both results appear two seconds after their own action.
 2. Check the original timestamps, correct a marker or change a decision. You can undo edits. The source stays untouched.
-3. Preview the exact export ranges. The initial sample gives a demo from **00:18–00:32** and separate evidence from **00:03–00:13**. Evidence requires its own confirmation. Both videos are silent.
+3. Preview the exact export ranges. The initial sample gives a demo from **00:18–00:32** and separate evidence from **00:03–00:13**. Evidence requires its own confirmation. Both videos are silent. Select **Also bundle selected files as one ZIP** for a portable handoff; inspect the clips and report before sharing.
 4. Keep the terminal open until downloads finish. Stop the local server with Ctrl+C. Reopening a project keeps its edits. For a fresh copy, give `sample` a different project name.
 
 Run this after stopping the server (or in another activated terminal). It searches existing observations, without sending anything:

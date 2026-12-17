@@ -430,6 +430,7 @@ export function ExportDialog({ review: r, close }: { review: Review; close: () =
   const [demo, setDemo] = useState(hasDemo),
     [evidence, setEvidence] = useState(hasEvidence),
     [report, setReport] = useState(true)
+  const [archive, setArchive] = useState(false)
   const [share, setShare] = useState(false)
   const [approved, setApproved] = useState(false),
     [confirmed, setConfirmed] = useState(false)
@@ -459,6 +460,7 @@ export function ExportDialog({ review: r, close }: { review: Review; close: () =
         demo,
         evidence,
         report,
+        archive,
         share_text: report && share,
         previewed: true,
         evidence_approved: approved,
@@ -485,10 +487,15 @@ export function ExportDialog({ review: r, close }: { review: Review; close: () =
     <Modal title={done ? 'Your files are ready' : 'Export clips'} close={close} busy={pending} wide>
       {done ? (
         <div className="downloads">
-          <p>
-            Download the files to keep them outside this project. Keep evidence clips in an{' '}
-            <code>evidence/</code> folder beside the report so its links work.
-          </p>
+          {job.notice && <Banner>{job.notice}</Banner>}
+          {job.files!.some((f) => f.file.endsWith('.zip')) ? (
+            <p>The ZIP keeps the report and clips together with their links intact. Extract it and review the contents before sharing.</p>
+          ) : (
+            <p>
+              Download the files to keep them outside this project. Keep evidence clips in an{' '}
+              <code>evidence/</code> folder beside the report so its links work.
+            </p>
+          )}
           {job.files!.map((f) => (
             <a
               key={f.file}
@@ -548,6 +555,15 @@ export function ExportDialog({ review: r, close }: { review: Review; close: () =
               Markdown report
             </label>
           </div>
+          <label className="check">
+            <input
+              type="checkbox"
+              disabled={pending}
+              checked={archive}
+              onChange={(e) => setArchive(e.target.checked)}
+            />
+            Also bundle selected files as one ZIP.
+          </label>
           {report && !sample(r) && (
             <label className="check">
               <input

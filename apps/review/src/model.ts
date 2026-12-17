@@ -103,6 +103,7 @@ export type Job = {
   usage?: number | Record<string, number> | null
   unscanned?: Span[]
   error?: string
+  notice?: string | null
   done: boolean
   files?: { file: string; url: string }[]
   requests?: number

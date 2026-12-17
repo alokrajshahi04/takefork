@@ -4,6 +4,8 @@ import base64
 import json
 import shutil
 import threading
+from unittest.mock import patch
+from zipfile import ZipFile
 
 import httpx
 import pytest
@@ -122,7 +124,11 @@ def test_real_sample_range_seek_stale_undo_export_delete(api, tmp_path):
     assert [a["outcome_ms"] for a in sample["attempts"]] == [10000, 28000]
     assert all(a["score"] is None for a in sample["attempts"])
     assert api.post(path + "/plan", json=PLAN).status_code == 422
-    assert api.get(path + "/review").json() == sample
+    replay = api.get(path + "/review").json()
+    # Free disk space is a live observation, not immutable review data.
+    for view in (sample, replay):
+        assert view["probe"].pop("available_bytes") > 0
+    assert replay == sample
     player = api.get(sample["media_url"], headers={"Range": "bytes=8-22"})
     assert player.status_code == 206 and player.content == SOURCE.read_bytes()[8:23]
     assert player.headers["content-range"].startswith("bytes 8-22/")
@@ -144,6 +150,7 @@ def test_real_sample_range_seek_stale_undo_export_delete(api, tmp_path):
     options = {
         "demo": True,
         "evidence": True,
+        "archive": True,
         "previewed": True,
         "evidence_approved": True,
         "ranges": clips,
@@ -166,6 +173,15 @@ def test_real_sample_range_seek_stale_undo_export_delete(api, tmp_path):
         dest = saved / item["file"]
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data.content)
+    with ZipFile(saved / "takefork-handoff.zip") as packet:
+        assert set(packet.namelist()) == {
+            "demo.mp4",
+            "evidence/attempt-a.mp4",
+            "report.md",
+            "manifest.json",
+        }
+        assert all(packet.read(name) == (saved / name).read_bytes() for name in packet.namelist())
+        assert packet.testzip() is None
     assert media.probe(saved / "demo.mp4")["duration_ms"] == 14000
     assert media.probe(saved / "evidence/attempt-a.mp4")["duration_ms"] == 10000
     assert "evidence/attempt-a.mp4" in (saved / "report.md").read_text()
@@ -174,6 +190,41 @@ def test_real_sample_range_seek_stale_undo_export_delete(api, tmp_path):
     assert api.get(path + "/review").status_code == 404
     assert api.get(result["files"][0]["url"]).status_code == 404
     assert (saved / "manifest.json").exists() and digest(SOURCE) == original
+
+
+def test_zip_only_contains_chosen_files_and_can_fail_without_losing_exports(api, tmp_path):
+    sample = api.post("/v1/sample").json()
+    path = "/v1/projects/" + sample["project_id"]
+    chosen = [
+        {"file": o["file"], "range_ms": o["range_ms"]}
+        for o in sample["outputs"]
+        if o["file"] == "demo.mp4"
+    ]
+    data = {
+        "demo": True,
+        "evidence": False,
+        "report": False,
+        "archive": True,
+        "previewed": True,
+        "ranges": chosen,
+        "revision": sample["revision"],
+    }
+    result = final(api, api.post(path + "/exports", json=data))
+    assert result["status"] == "complete"
+    urls = {item["file"]: item["url"] for item in result["files"]}
+    assert urls.keys() == {"takefork-handoff.zip", "demo.mp4", "manifest.json"}
+    out = tmp_path / "subset.zip"
+    out.write_bytes(api.get(urls["takefork-handoff.zip"]).content)
+    with ZipFile(out) as packet:
+        assert packet.namelist() == ["demo.mp4", "manifest.json"]
+        manifest = json.loads(packet.read("manifest.json"))
+        assert [entry["file"] for entry in manifest["outputs"]] == ["demo.mp4"]
+
+    with patch("takefork.api.jobs.ZipFile", side_effect=OSError("synthetic disk failure")):
+        result = final(api, api.post(path + "/exports", json=data))
+    assert result["status"] == "complete" and "individual" in result["notice"]
+    assert [item["file"] for item in result["files"]] == ["demo.mp4", "manifest.json"]
+    assert all(api.get(item["url"]).status_code == 200 for item in result["files"])
 
 
 def test_trusted_cli_source_is_read_only_and_can_be_relinked(tmp_path):

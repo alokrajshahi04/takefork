@@ -74,6 +74,7 @@ class Export(Strict):
     demo: bool
     evidence: bool
     report: bool = True
+    archive: bool = False
     share_text: bool = False
     evidence_approved: bool = False
     previewed: bool = False

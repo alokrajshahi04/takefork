@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { spawn, execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { once } from 'node:events'
-import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { copyFile, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -201,6 +201,7 @@ try {
   await click('Export')
   const approve = checkbox(/I previewed and approve/)
   const submit = btn('Export selected files')
+  await checkbox(/Also bundle selected files/).check()
   await checkbox(/I reviewed these exact/).check()
   assert((await approve.isDisabled()) && (await submit.isDisabled()))
   await click('Preview evidence/attempt-a.mp4')
@@ -209,6 +210,10 @@ try {
   await approve.check()
   await click('Export selected files')
   await text('Your files are ready', 60000)
+  if (env.TAKEFORK_PROOF_DIR) {
+    await mkdir(env.TAKEFORK_PROOF_DIR, { recursive: true })
+    await page.screenshot({ path: join(env.TAKEFORK_PROOF_DIR, 'takefork-zip-ready.png') })
+  }
   const files = ['demo.mp4', 'evidence/attempt-a.mp4', 'report.md', 'manifest.json']
   for (const name of files) {
     const [download] = await Promise.all([
@@ -217,6 +222,19 @@ try {
     ])
     await download.saveAs(join(temp, name))
   }
+  const [packet] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('link', { name: 'takefork-handoff.zip', exact: true }).click(),
+  ])
+  await packet.saveAs(join(temp, 'takefork-handoff.zip'))
+  if (env.TAKEFORK_PROOF_DIR) {
+    await copyFile(join(temp, 'takefork-handoff.zip'), join(env.TAKEFORK_PROOF_DIR, 'takefork-sample-handoff.zip'))
+  }
+  execFileSync(env.TAKEFORK_PYTHON || 'python', [
+    '-c',
+    'import pathlib,sys,zipfile; d=pathlib.Path(sys.argv[1]); expected={"demo.mp4","evidence/attempt-a.mp4","report.md","manifest.json"}; z=zipfile.ZipFile(d/"takefork-handoff.zip"); assert set(z.namelist())==expected; assert all(z.read(n)==(d/n).read_bytes() for n in expected)',
+    temp,
+  ])
   const manifest = JSON.parse(await readFile(join(temp, 'manifest.json'), 'utf8'))
   assert.equal(manifest.origin, 'sample_hand_labeled')
   assert.deepEqual(

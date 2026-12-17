@@ -9,6 +9,7 @@ from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
+from zipfile import ZIP_STORED, ZipFile
 
 from takefork import media, providers
 from takefork.core import RevisionConflict, build_review, reconcile_review
@@ -360,7 +361,7 @@ class Jobs:
 
         return self.start(pid, "analysis", work)
 
-    def export(self, pid: str, **options: Any) -> Job:
+    def export(self, pid: str, *, archive: bool = False, **options: Any) -> Job:
         p = self.ws.get(pid)
         if p["review"]["revision"] != options["revision"]:
             raise RevisionConflict("Refresh your review before exporting.")
@@ -382,6 +383,31 @@ class Jobs:
             if options["report"]:
                 files.append({"file": "report.md"})
             files.append({"file": "manifest.json"})
+            notice = None
+            if archive:
+                # Archive only the files written by this approved export. Do not
+                # include the workspace, original recording, or unselected clips.
+                title = "takefork-handoff.zip"
+                staged = dest / ".handoff.tmp"
+                try:
+                    size = sum((dest / item["file"]).stat().st_size for item in files)
+                    if shutil.disk_usage(dest).free < size + 1024 * 1024:
+                        raise OSError("insufficient disk space")
+                    with ZipFile(staged, "x", compression=ZIP_STORED) as package:
+                        for item in files:
+                            if job.cancel.is_set():
+                                break
+                            package.write(dest / item["file"], arcname=item["file"])
+                    if not job.cancel.is_set():
+                        staged.rename(dest / title)
+                        files.insert(0, {"file": title})
+                except OSError:
+                    notice = "The ZIP could not be written. Your individual files are ready."
+                finally:
+                    staged.unlink(missing_ok=True)
+            if job.cancel.is_set():
+                shutil.rmtree(dest, ignore_errors=True)
+                return
             for item in files:
                 aid = new_id()
                 job.files[aid] = dest / item["file"]
@@ -392,6 +418,7 @@ class Jobs:
                 processed=len(files),
                 remaining=0,
                 files=files,
+                notice=notice,
                 done=True,
             )
 
