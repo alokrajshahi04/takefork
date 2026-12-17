@@ -183,8 +183,8 @@ export function Setup({ review: r, info, showReview, onJob, trySample, span, bus
   const [fullFrame, setFullFrame] = useState<number | null>(null)
   const secret = useRef<HTMLInputElement>(null)
   const root = endpoint(r.id)
-  const validate = () => {
-    if (!Number.isInteger(cap) || cap < 1 || cap > 60) return 'The maximum request count is 1 to 60.'
+  const validate = (manual: boolean) => {
+    if (!manual && (!Number.isInteger(cap) || cap < 1 || cap > 60)) return 'The maximum request count is 1 to 60.'
     if (
       ranges.some(
         ([a, b], i) =>
@@ -204,7 +204,7 @@ export function Setup({ review: r, info, showReview, onJob, trySample, span, bus
       showReview(r)
       return
     }
-    const message = validate()
+    const message = validate(manual)
     if (message) {
       setError(message)
       return
@@ -292,7 +292,7 @@ export function Setup({ review: r, info, showReview, onJob, trySample, span, bus
       </button>
       <div className="page-title">
         <span className="kicker">Local recording / {plan ? '02' : '01'}</span>
-        <h1>{plan ? 'Review what leaves your device.' : 'What are you trying to do?'}</h1>
+        <h1>{plan ? 'Review what leaves your device.' : 'Set up a manual review.'}</h1>
       </div>
       <div className="setup-grid">
         <aside>
@@ -326,21 +326,20 @@ export function Setup({ review: r, info, showReview, onJob, trySample, span, bus
               e.preventDefault()
               void preview()
             }}
+            noValidate
           >
             <label className="field">
-              Task
+              Task <span className="muted fine">Optional for manual review</span>
               <input
                 value={task}
-                required
                 maxLength={400}
                 placeholder="Join the waitlist"
                 onChange={(e) => setTask(e.target.value)}
               />
             </label>
             <label className="field">
-              What does success look like?
+              What does success look like? <span className="muted fine">Optional for manual review</span>
               <input
-                required
                 maxLength={400}
                 placeholder="A confirmation says I joined."
                 value={success}
@@ -399,26 +398,13 @@ export function Setup({ review: r, info, showReview, onJob, trySample, span, bus
                 Add included range
               </button>
             </div>
-            <label className="field cap">
-              Maximum requests, including retries
-              <input
-                type="number"
-                min={1}
-                max={60}
-                step={1}
-                defaultValue={cap}
-                onChange={(e) => setCap(e.target.valueAsNumber)}
-              />
-            </label>
-            {error && <Banner error>{error}</Banner>}
-            {working && <Banner>{working}</Banner>}
-            <div className="actions">
-              <button className="primary" disabled={locked}>
-                <ScanLine />
-                Preview local plan
-              </button>
+            <div className="manual-start">
+              <div>
+                <h3>Review on this device</h3>
+                <p className="small">Mark the failed and successful takes yourself, then compare and export them. No key or upload.</p>
+              </div>
               <button
-                className="link"
+                className="primary"
                 type="button"
                 disabled={locked}
                 onClick={() => void preview(true)}
@@ -426,6 +412,27 @@ export function Setup({ review: r, info, showReview, onJob, trySample, span, bus
                 {r.origin === 'live' ? 'Return to review' : 'Review without Gemini'} <ArrowRight />
               </button>
             </div>
+            {error && <div role="alert"><Banner error>{error}</Banner></div>}
+            {working && <div role="status"><Banner>{working}</Banner></div>}
+            <details className="optional-analysis">
+              <summary>Optional model-assisted plan</summary>
+              <p className="small">Preview selected frames locally before deciding whether to send them to Google. A task and success cue are required for this path.</p>
+              <label className="field cap">
+                Maximum requests, including retries
+                <input
+                  type="number"
+                  min={1}
+                  max={60}
+                  step={1}
+                  defaultValue={cap}
+                  onChange={(e) => setCap(e.target.valueAsNumber)}
+                />
+              </label>
+              <button className="secondary" type="submit" disabled={locked}>
+                <ScanLine />
+                Preview local plan
+              </button>
+            </details>
           </form>
         ) : (
           <section>

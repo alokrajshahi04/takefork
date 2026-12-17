@@ -283,6 +283,9 @@ try {
   await fill('end-0', 14)
   await click('Add included range')
   await fill('start-1', 18)
+  const options = page.getByText('Optional model-assisted plan', { exact: true })
+  assert(!(await btn('Preview local plan').isVisible()))
+  await options.click()
   const planRequest = page.waitForResponse((r) => r.url().endsWith('/plan'), { timeout: 60000 })
   await click('Preview local plan')
   const plan = await (await planRequest).json()
@@ -310,6 +313,12 @@ try {
       canary
     ))
   )
+  await click('← Edit selection')
+  await options.click()
+  const cap = page.getByLabel('Maximum requests, including retries')
+  await cap.fill('0')
+  await click('Preview local plan')
+  await text('The maximum request count is 1 to 60.')
   const scoped = await change('Review without Gemini')
   assert.deepEqual(scoped.included, [
     [0, 14000],
