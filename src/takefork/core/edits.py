@@ -235,7 +235,8 @@ def apply_edit(review: Record, edit: Record, expected_revision: int | None = Non
     command = {
         k: v
         for k, v in edit.items()
-        if k in {"op", "id", "start_ms", "end_ms", "left", "right", "at_ms", "anchor_ms", "decision"}
+        if k
+        in {"op", "id", "start_ms", "end_ms", "left", "right", "at_ms", "anchor_ms", "decision"}
     }
     note = edit.get("note")
     if note is not None and (not isinstance(note, str) or len(note) > 1000):

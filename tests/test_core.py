@@ -429,13 +429,23 @@ def test_manual_mark_sets_role_and_replacement_is_atomically_undoable():
     review = build_review([], 15_000, origin="manual")
     first = apply_edit(
         review,
-        {"op": "add", "start_ms": 1000, "end_ms": 5000, "anchor_ms": 2000,
-         "decision": "use_for_demo"},
+        {
+            "op": "add",
+            "start_ms": 1000,
+            "end_ms": 5000,
+            "anchor_ms": 2000,
+            "decision": "use_for_demo",
+        },
     )
     second = apply_edit(
         first,
-        {"op": "add", "start_ms": 6000, "end_ms": 12_000, "anchor_ms": 7000,
-         "decision": "use_for_demo"},
+        {
+            "op": "add",
+            "start_ms": 6000,
+            "end_ms": 12_000,
+            "anchor_ms": 7000,
+            "decision": "use_for_demo",
+        },
     )
     assert second["outputs"][0]["range_ms"] == [6000, 12_000]
     assert not second["attempts"][0]["decision"]
