@@ -53,7 +53,7 @@ function App() {
   function open(id: string) {
     void run('Opening project…', async () => {
       const r = await api<Review>(endpoint(id) + '/review')
-      show(r, r.status === 'unscanned' && !r.task && !r.attempts.length ? 'setup' : 'review')
+      show(r)
     })
   }
   function home() {
@@ -79,7 +79,7 @@ function App() {
     }
     setScope(undefined)
     void run('Checking the recording on this device…', async () =>
-      show(await api<Review>('/v1/projects', 'POST', file), 'setup')
+      show(await api<Review>('/v1/projects', 'POST', file))
     )
   }
   useEffect(() => {
@@ -88,7 +88,7 @@ function App() {
       setInfo(s)
       if (s.project_id) {
         const r = await api<Review>(endpoint(s.project_id) + '/review')
-        show(r, r.status === 'unscanned' && !r.task && !r.attempts.length ? 'setup' : 'review')
+        show(r)
       }
     })
   }, [])
@@ -243,10 +243,7 @@ function App() {
           busy={busy}
           trySample={trySample}
           span={scope}
-          back={() => {
-            if (review.task || review.attempts.length) change('review')
-            else home()
-          }}
+          back={() => change('review')}
         />
       )}
       {review && screen === 'review' && (

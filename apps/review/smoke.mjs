@@ -122,7 +122,7 @@ try {
   }
 
   await page.goto(base)
-  await btn('Try the sample').waitFor()
+  await btn('Explore a sample instead').waitFor()
   await layout(390, 844)
   await click('How your data is handled')
   await text('Silent clips')
@@ -130,10 +130,10 @@ try {
   await closeDialog()
   await layout(1440, 960)
   const start = performance.now()
-  await click('Try the sample')
+  await click('Explore a sample instead')
   await clocks([18])
   console.log('Ready to review: ' + Math.round(performance.now() - start) + ' ms')
-  await click('Show the cut take')
+  await click('Compare takes')
   await clocks([8, 26])
   await page.evaluate(() => {
     window.drift = []
@@ -296,6 +296,7 @@ try {
   // Re-import as real local file. Disclosure and masked-key input must remain offline.
   await click('TakeFork projects')
   await page.locator('input[type=file]').setInputFiles(fixture)
+  await click('Optional analysis')
   await page.getByPlaceholder('Join the waitlist').fill('Join the waitlist')
   await page.getByPlaceholder('A confirmation says I joined.').fill('A welcome message')
   await fill('end-0', 14)

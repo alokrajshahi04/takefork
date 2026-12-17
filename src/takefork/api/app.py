@@ -12,6 +12,7 @@ import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Any, Literal
+from urllib.parse import unquote
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -228,7 +229,12 @@ def create_app(
                     await run_in_threadpool(fp.write, body)
             if not received:
                 raise media.MediaError("Choose a non-empty MP4 or WebM recording.")
-            p = await run_in_threadpool(ws.register, path, managed=True)
+            # Browser-supplied labels are local display text, never a path.
+            given = unquote(request.headers.get("x-takefork-filename", "")[:2048])
+            label = re.split(r"[/\\]", given)[-1]
+            label = re.sub(r"\.(mp4|webm)$", "", label, flags=re.IGNORECASE)
+            title = re.sub(r"[^A-Za-z0-9_.-]+", "-", label).strip(".-_")[:96]
+            p = await run_in_threadpool(ws.register, path, title=title or None, managed=True)
             return await run_in_threadpool(ws.review, p["id"])
         finally:
             if path:

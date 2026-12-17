@@ -421,3 +421,25 @@ def test_overlapping_unscanned_intervals_are_unioned_without_bridging_coverage()
     )
     assert result["unscanned"] == [[26000, 31000]]
     assert not result["recommended_id"]
+
+
+def test_manual_mark_sets_role_and_replacement_is_atomically_undoable():
+    from takefork.core import apply_edit, build_review
+
+    review = build_review([], 15_000, origin="manual")
+    first = apply_edit(
+        review,
+        {"op": "add", "start_ms": 1000, "end_ms": 5000, "anchor_ms": 2000,
+         "decision": "use_for_demo"},
+    )
+    second = apply_edit(
+        first,
+        {"op": "add", "start_ms": 6000, "end_ms": 12_000, "anchor_ms": 7000,
+         "decision": "use_for_demo"},
+    )
+    assert second["outputs"][0]["range_ms"] == [6000, 12_000]
+    assert not second["attempts"][0]["decision"]
+    assert len(second["edits"]) == 2
+    undone = apply_edit(second, {"op": "undo"})
+    assert undone["outputs"][0]["range_ms"] == [1000, 5000]
+    assert len(undone["attempts"]) == 1

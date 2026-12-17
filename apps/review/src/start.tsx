@@ -52,22 +52,24 @@ export function Home({ info, open, file, trySample, privacy, remove, busy }: Hom
       <div className="welcome">
         <section className="welcome-copy">
           <div className="kicker">
-            <span className="signal" /> Screen recording review
+            <span className="signal" /> Recording → clips
           </div>
           <h1>
-            Keep the demo.
-            <br />
-            <em>Save the bug.</em>
+            Cut the good take.<br />
+            <em>Keep the evidence.</em>
           </h1>
           <p>
             Line up retries from one recording. Export the clean take and a separate clip of what went
             wrong.
           </p>
-          <button disabled={busy} className="primary" onClick={trySample}>
-            <Play fill="currentColor" />
-            Try the sample
+          <ol className="import-steps">
+            <li><b>01</b> Open your recording</li>
+            <li><b>02</b> Set in and out while you watch</li>
+            <li><b>03</b> Export each clip or compare two takes</li>
+          </ol>
+          <button disabled={busy} className="link" onClick={trySample}>
+            <Play fill="currentColor" /> Explore a sample instead
           </button>
-          <span className="note">Staged replay · No key needed</span>
         </section>
         <section
           className={'drop ' + (over ? 'over' : '')}
@@ -107,11 +109,11 @@ export function Home({ info, open, file, trySample, privacy, remove, busy }: Hom
               e.target.value = ''
             }}
           />
-          <button onClick={() => input.current?.click()} disabled={busy} className="secondary">
+          <button onClick={() => input.current?.click()} disabled={busy} className="primary">
             <Upload /> Open a recording
           </button>
           <span className="note">
-            <LockKeyhole /> Stays local until you approve
+            <LockKeyhole /> Manual editing stays on this device
           </span>
         </section>
       </div>

@@ -533,6 +533,9 @@ export function Workspace({
   const [error, setError] = useState('')
   const [dialog, setDialog] = useState<EditorKind | 'export' | null>(null)
   const [jump, setJump] = useState<number>()
+  const [inPoint, setInPoint] = useState<number | null>(null)
+  const [outPoint, setOutPoint] = useState<number | null>(null)
+  const [syncPoint, setSyncPoint] = useState<number | null>(null)
   const t = r.attempts.find((a) => a.id === selection) ?? r.attempts[0]
   const left = r.attempts.find((a) => a.id === r.pair?.left),
     right = r.attempts.find((a) => a.id === r.pair?.right)
@@ -585,6 +588,41 @@ export function Workspace({
       setBusy(false)
     }
   }
+  function mark(which: 'in' | 'out' | 'sync') {
+    if (locked || lens.mode !== 'source') return
+    p.pause()
+    if (which === 'in') setInPoint(p.position)
+    else if (which === 'out') setOutPoint(p.position)
+    else setSyncPoint(p.position)
+  }
+  const rangeReady = inPoint !== null && outPoint !== null && inPoint < outPoint
+  const scope = r.included?.length ? r.included : [[0, r.duration_ms]]
+  const fitsScope = rangeReady && scope.some(([a, b]) => a <= inPoint && outPoint <= b)
+  const overlaps = rangeReady && r.attempts.some((a) => a.start_ms < outPoint && a.end_ms > inPoint)
+  const validSync = syncPoint === null || (rangeReady && syncPoint >= inPoint && syncPoint < outPoint)
+  const canSaveCut = rangeReady && fitsScope && !overlaps && validSync && !locked
+  function clearMarks() {
+    setInPoint(null)
+    setOutPoint(null)
+    setSyncPoint(null)
+  }
+  async function saveCut(decision: 'use_for_demo' | 'save_as_evidence') {
+    if (!canSaveCut || inPoint === null || outPoint === null) return
+    try {
+      const next = await edit({
+        op: 'add',
+        start_ms: inPoint,
+        end_ms: outPoint,
+        ...(syncPoint === null ? {} : { anchor_ms: syncPoint }),
+        decision,
+      })
+      const added = next.attempts.find((a) => !r.attempts.some((old) => old.id === a.id))
+      if (added) setSelection(added.id)
+      clearMarks()
+    } catch {
+      // Keep the marks so the user can correct or retry the edit.
+    }
+  }
   function simple(command: Edit) {
     void edit(command).catch(() => {})
   }
@@ -611,6 +649,9 @@ export function Workspace({
             (e.key === 'ArrowLeft' ? -1 : 1) *
               (e.shiftKey ? 1000 : Math.round(1000 / (r.probe.fps || 25)))
         )
+      } else if (lens.mode === 'source' && ['i', 'o'].includes(e.key.toLowerCase())) {
+        e.preventDefault()
+        mark(e.key.toLowerCase() === 'i' ? 'in' : 'out')
       } else if (['j', 'k'].includes(e.key.toLowerCase()) && t) {
         const index = r.attempts.indexOf(t) + (e.key.toLowerCase() === 'j' ? -1 : 1)
         const a = r.attempts[index]
@@ -627,13 +668,13 @@ export function Workspace({
         <div className="doc-title">
           <h1>{r.task || r.title}</h1>
           <div className="media-meta">
-            <span>{r.title}</span>
+            {r.task && <span>{r.title}</span>}
             <span>{precise(r.duration_ms)} source</span>
             <span>
               <VolumeX />
               Silent
             </span>
-            <span>{human(r.status)}</span>
+            <span>{r.origin === 'manual' ? 'Manual review' : human(r.status)}</span>
             {r.edits?.length ? <span>Rev. {r.revision}</span> : null}
           </div>
         </div>
@@ -655,7 +696,7 @@ export function Workspace({
               }}
               disabled={locked}
             >
-              <ScanLine /> {r.origin === 'live' ? 'Rescan' : 'Analyse'}
+              <ScanLine /> {r.origin === 'live' ? 'Rescan' : 'Optional analysis'}
             </button>
           )}
           <button
@@ -732,11 +773,7 @@ export function Workspace({
               r.attempts.length >= 2 && (
                 <button className="compare-btn" onClick={compare}>
                   <Columns2 />
-                  {pair && demo?.source === t?.id
-                    ? 'Show the cut take'
-                    : pair
-                      ? 'Compare takes'
-                      : 'Choose pair'}
+                  {pair ? 'Compare takes' : 'Choose pair'}
                 </button>
               )
             )}
@@ -755,6 +792,47 @@ export function Workspace({
             unpair={() => simple({ op: 'unpair' })}
             openSource={() => navigate('source', undefined, p.position)}
           />
+          {lens.mode === 'source' && !sample(r) && (
+            <section className="cut-panel" aria-label="Mark a clip">
+              <div className="cut-header">
+                <div><span className="kicker">MANUAL CUT</span><h3>Mark a clip</h3></div>
+                <span className="badge">No API key</span>
+              </div>
+              <p className="fine">Scrub to the start and end. Mark the same action in both takes if you want side-by-side playback.</p>
+              <div className="cut-marks">
+                <button className="secondary" disabled={locked} onClick={() => mark('in')}>
+                  <span>Set in <kbd>I</kbd></span><time>{inPoint === null ? 'Not set' : precise(inPoint)}</time>
+                </button>
+                <button className="secondary" disabled={locked} onClick={() => mark('out')}>
+                  <span>Set out <kbd>O</kbd></span><time>{outPoint === null ? 'Not set' : precise(outPoint)}</time>
+                </button>
+                <button className="secondary" disabled={locked} onClick={() => mark('sync')}>
+                  <span>Sync point</span><time>{syncPoint === null ? 'Optional' : precise(syncPoint)}</time>
+                </button>
+              </div>
+              <p className="fine" aria-live="polite">
+                {inPoint !== null && outPoint !== null && !rangeReady ? 'Out must be after In.'
+                  : rangeReady && !fitsScope ? 'The cut extends beyond the included footage.'
+                  : overlaps ? 'This range overlaps an existing take. Adjust the marks or trim that take.'
+                  : !validSync && rangeReady ? 'Put the sync point inside the cut or clear it.'
+                  : rangeReady ? precise(outPoint - inPoint) + ' selected. Choose what this clip is for.'
+                  : 'No clip selected yet. Keep watching or drag the playhead.'}
+              </p>
+              {rangeReady && (
+                <div className="cut-range" aria-hidden="true">
+                  <span style={{left: (inPoint / r.duration_ms * 100) + '%', width: ((outPoint - inPoint) / r.duration_ms * 100) + '%'}} />
+                </div>
+              )}
+              <div className="cut-actions">
+                <button className="primary" disabled={!canSaveCut} onClick={() => void saveCut('use_for_demo')}>
+                  <Check /> {demo ? 'Replace demo' : 'Keep as demo'}
+                </button>
+                <button className="secondary" disabled={!canSaveCut} onClick={() => void saveCut('save_as_evidence')}><Flag /> Save evidence</button>
+                {syncPoint !== null && <button type="button" className="link" onClick={() => setSyncPoint(null)}>Clear sync</button>}
+                {(inPoint !== null || outPoint !== null) && <button type="button" className="link" onClick={clearMarks}>Clear marks</button>}
+              </div>
+            </section>
+          )}
           <Timeline
             r={r}
             active={t}
@@ -793,7 +871,7 @@ export function Workspace({
             </div>
             {r.attempts.length === 0 && (
               <p className="reason">
-                No takes identified. Watch the source, mark a range, then decide how to use it.
+                No clips yet. Use the cut controls below playback, or enter exact times manually.
               </p>
             )}
             {r.attempts.map((a) => (

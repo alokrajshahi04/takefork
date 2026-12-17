@@ -69,7 +69,7 @@ takefork export sample --demo --evidence --report --out ./takefork-output
 
 ## Your own recording
 
-Run `takefork review` and open one local MP4 or WebM (up to 15 minutes, 2 GiB and 3840 × 2160, including portrait). You can mark takes manually without an API key. Choose one repeated task with a clearly visible ending. The app can't infer a backend cause, verify a click, read an audio track or reliably catch every brief toast. A spinner alone is not proof of failure.
+Run `takefork review` and open one local MP4 or WebM (up to 15 minutes, 2 GiB and 3840 × 2160, including portrait). The file opens straight into playback. Scrub to each boundary and choose **Set in** and **Set out**; then choose **Keep as demo** or **Save evidence**. Add a **Sync point** at the same action in both takes to unlock an aligned comparison. No API key is needed. Choose one repeated task with a clearly visible ending. The app can't infer a backend cause, verify a click, read an audio track or reliably catch every brief toast. A spinner alone is not proof of failure.
 
 **Before enabling Gemini:** use only footage you are allowed to send. Review the actual outgoing JPEGs, included spans, visible success cue, questions and request limit. Only those selected images and analysis text go to Google, using your account. No full video or audio is sent. There is no automatic redaction. Free-tier input may be used to improve Google products. A timeout may still incur charges. Read [privacy and deletion](docs/privacy.md) first.
 
@@ -80,6 +80,10 @@ takefork analyse recording.mp4 --project trial --task "Join the waitlist" --succ
 ```
 
 Inspect `private-preview/index.html`. Omit `--plan-only` and `--preview-dir` to run interactively after a consent prompt. The [CLI guide](docs/cli.md) explains exclusions, custom YAML checks, exact plan-hash approval, budgeted retries, local filtering, export and recovery.
+
+## Deployment boundary
+
+The full product is a **local desktop workflow**, not a Cloudflare Pages or Workers deployment. The browser needs the loopback Python service, native FFmpeg/ffprobe, and the local SQLite/media workspace. The default server assumes one trusted person on their own computer; exposing its port would not create safe account isolation. A static marketing site can run on Pages, but a hosted editor would require a separately designed authenticated media service with per-user storage, quotas and deletion. No Cloudflare host or remote rendering path has been tested.
 
 ## Evidence and development
 

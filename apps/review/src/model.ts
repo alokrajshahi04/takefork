@@ -76,6 +76,7 @@ export type Edit = {
   start_ms?: number
   end_ms?: number
   anchor_ms?: number
+  decision?: 'use_for_demo' | 'save_as_evidence'
 }
 export type Plan = {
   plan_hash: string
@@ -175,6 +176,7 @@ let sessionToken = ''
 export async function api<T>(path: string, method = 'GET', body?: object): Promise<T> {
   const headers: Record<string, string> = {}
   if (method !== 'GET') {
+    if (body instanceof File) headers['X-TakeFork-Filename'] = encodeURIComponent(body.name.slice(0, 130))
     headers['X-TakeFork-Token'] = sessionToken
     headers['Content-Type'] =
       body instanceof File

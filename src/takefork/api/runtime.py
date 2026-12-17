@@ -181,10 +181,21 @@ class Workspace:
         self._checked.pop(p["id"], None)
         return self.store.save(p, expected_revision=p["review"]["revision"])
 
-    def _insert(self, project: Json) -> Json:
+    def _insert(self, project: Json, *, unique_title: bool = False) -> Json:
         with self.lock:
-            if any(row["title"] == project["title"] for row in self.projects()):
-                raise Conflict("Project name already used. Choose another name.")
+            titles = {row["title"] for row in self.projects()}
+            if project["title"] in titles:
+                if not unique_title:
+                    raise Conflict("Project name already used. Choose another name.")
+                base = project["title"]
+                suffix = 2
+                while True:
+                    tag = f"-{suffix}"
+                    proposed = base[: 96 - len(tag)] + tag
+                    if proposed not in titles:
+                        project["title"] = proposed
+                        break
+                    suffix += 1
             return self.store.save(project)
 
     def sample(self, title: str = "sample") -> Json:
@@ -280,7 +291,8 @@ class Workspace:
                     "observations": [],
                     "review": review,
                     "unscanned": [[0, info["duration_ms"]]],
-                }
+                },
+                unique_title=managed,
             )
         except BaseException:
             if managed:

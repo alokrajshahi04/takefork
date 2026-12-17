@@ -408,3 +408,21 @@ progress{width:100%;height:12px;accent-color:var(--pine);margin-top:20px}
   *{animation:none!important;transition:none!important}
 }
 
+
+/* Manual cuts live with playback, not in a separate setup step. */
+.import-steps{list-style:none;display:grid;gap:7px;padding:0;margin:17px 0 8px;color:var(--muted);font-size:14px}
+.import-steps b{font:12px var(--mono);color:var(--pine);margin-right:8px}
+.cut-panel{display:grid;gap:11px;margin:12px 0;padding:15px 16px;background:var(--paper);border:1px solid var(--line);border-radius:9px}
+.cut-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cut-header .kicker{font-size:10px;color:var(--pine)}
+.cut-header h3{font-size:20px;margin-top:2px}
+.cut-marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cut-marks button{min-height:60px;display:grid;justify-content:start;gap:1px;text-align:left;padding:6px 9px;font-size:13px}
+.cut-marks kbd{font-size:10px;padding:0 3px}
+.cut-marks time{color:var(--muted)}
+.cut-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:420px){.cut-panel{padding:11px;gap:8px}.cut-marks{gap:5px}.cut-marks button{padding:5px;font-size:12px}.cut-actions button{padding-inline:9px;font-size:13px}.cut-actions .link{padding-inline:3px}}
+
+.cut-range{position:relative;height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.cut-range span{position:absolute;height:100%;background:var(--pine);border-radius:99px}
+@media(min-width:850px){.workspace:has(.cut-panel) .screens:not(.dual) .screen{max-height:min(39vh,390px)}}

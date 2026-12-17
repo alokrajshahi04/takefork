@@ -100,6 +100,15 @@ def _mutate(review: Record, edit: Record) -> None:
             marker_source="manual",
         ).model_dump(mode="json")
         _reset_decision(take, "Manually marked range. Choose how to use it.")
+        decision = edit.get("decision")
+        if decision is not None:
+            if decision not in ("use_for_demo", "save_as_evidence"):
+                raise ValueError("Choose demo or evidence for the new clip")
+            if decision == "use_for_demo":
+                for other in items:
+                    if other.get("decision") == decision:
+                        other["decision"] = None
+            take.update(decision=decision, review_reason=None, label=None)
         items.append(take)
         items.sort(key=lambda row: row["start_ms"])
         return
@@ -226,7 +235,7 @@ def apply_edit(review: Record, edit: Record, expected_revision: int | None = Non
     command = {
         k: v
         for k, v in edit.items()
-        if k in {"op", "id", "start_ms", "end_ms", "left", "right", "at_ms", "anchor_ms"}
+        if k in {"op", "id", "start_ms", "end_ms", "left", "right", "at_ms", "anchor_ms", "decision"}
     }
     note = edit.get("note")
     if note is not None and (not isinstance(note, str) or len(note) > 1000):
